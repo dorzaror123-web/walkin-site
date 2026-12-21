@@ -1,8 +1,11 @@
 // WalkIn landing page script (kept in a file so the CSP can stay script-src 'self')
 {
  const base = 'https://wa.me/972552640476?text=';
- const def = 'היי, ראיתי את WalkIn ואשמח לשמוע על סרטון סיור לנכס';
- for (const a of document.querySelectorAll('a.wa')) a.href = base + encodeURIComponent(a.dataset.msg || def);
+ // a paid ad links to ?ref=<code>; the code rides in the WhatsApp message, so each lead shows which ad brought it
+ const ref = (new URLSearchParams(location.search).get('ref') || '').toUpperCase();
+ const code = /^[A-Z0-9]{1,6}$/.test(ref) ? ref : '';
+ const def = code ? 'היי, הגעתי מהמודעה של WalkIn ואשמח לשמוע על סרטון סיור לנכס' : 'היי, ראיתי את WalkIn ואשמח לשמוע על סרטון סיור לנכס';
+ for (const a of document.querySelectorAll('a.wa')) a.href = base + encodeURIComponent((a.dataset.msg || def) + (code ? ` (${code})` : ''));
 
  const vids = [...document.querySelectorAll('.phone video')];
  const viewer = document.getElementById('viewer'), big = document.getElementById('big'), closeBtn = document.getElementById('close');
